@@ -9,10 +9,17 @@ local _, L = ...;
 
 NPCRPGossip = {}
 
-NPCRPGossip.Frame = CreateFrame("Frame")
-NPCRPGossip.Frame:RegisterEvent("ADDON_LOADED")
-NPCRPGossip.Frame:RegisterEvent("PLAYER_LOGOUT")
-NPCRPGossip.Frame:RegisterEvent("MODIFIER_STATE_CHANGED")
+local eventRegisterArray = {
+	"ADDON_LOADED",
+	"PLAYER_LOGOUT",
+	"MODIFIER_STATE_CHANGED"
+}
+
+for _, thisEvent in pairs(eventRegisterArray) do
+	if (C_EventUtils.IsEventValid(thisEvent)) then
+		NPCRPGossip.Frame:RegisterEvent(thisEvent)
+	end
+end
 
 
 NPCRPGossip.TextName = BLUE_FONT_COLOR:WrapTextInColorCode("<" .. L.NPCRPGOSSIP_ADDONNAME .. ">")
