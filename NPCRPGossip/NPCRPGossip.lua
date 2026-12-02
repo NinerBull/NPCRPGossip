@@ -8,6 +8,7 @@ https://github.com/NinerBull/NPCRPGossip
 local _, L = ...;
 
 NPCRPGossip = {}
+NPCRPGossip.Frame = CreateFrame("Frame")
 
 local eventRegisterArray = {
 	"ADDON_LOADED",
